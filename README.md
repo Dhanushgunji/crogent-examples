@@ -19,6 +19,7 @@
   <a href="https://github.com/Dhanushgunji/crogent">Crogent</a> ·
   <a href="https://crogent.codela.in/demo">Live demo</a> ·
   <a href="#try-it-locally">Quickstart</a> ·
+  <a href="#agent-frameworks">Agent frameworks</a> ·
   <a href="https://github.com/Dhanushgunji/crogent-python">Python SDK</a> ·
   <a href="https://github.com/Dhanushgunji/crogent-python/blob/main/docs/guide.md">API guide</a> ·
   <a href="#contribute">Contribute</a> ·
@@ -64,6 +65,41 @@ After installation the examples work offline. They build real check definitions 
 | [Razorpay](examples/payments.py) | Link a refund to the wrong payment or leave it pending | `python examples/payments.py razorpay` |
 
 Add `--show-checks` to either payment command to inspect the SDK payloads. Each example uses integer cents. A pending result leaves the outcome open. The local example labels unfamiliar states `UNKNOWN`.
+
+## Agent frameworks
+
+Each example uses the real framework and the Crogent CLI with fictional evidence. No model key, payment account or hosted workspace is required. A failed check holds the draft. A passing check releases it locally. No messages or transactions are sent.
+
+From the cloned repository, use a **fresh Python 3.12 virtual environment for each example**. These CrewAI and OpenAI Agents SDK versions require different major versions of the OpenAI client. Each requirements file installs Crogent too.
+
+### LangGraph · route an order confirmation
+
+The [conditional edge](frameworks/langgraph_orders.py) checks a temporary SQLite database. An unrelated order and a pending order both take the hold branch. The confirmed order takes the send branch.
+
+```sh
+python -m pip install -r frameworks/requirements/langgraph.txt
+python -m frameworks.langgraph_orders
+```
+
+### CrewAI · check a payment receipt
+
+A [Flow listener](frameworks/crewai_payments.py) checks the payment ID, status, amount and currency together. A decline, a $90 capture and the wrong payment ID all hold the $100 receipt. Only the correct capture passes.
+
+```sh
+python -m pip install -r frameworks/requirements/crewai.txt
+python -m frameworks.crewai_payments
+```
+
+### OpenAI Agents SDK · guard a refund reply
+
+The [Runner and output guardrail](frameworks/openai_refunds.py) use a local model that always drafts the same refund confirmation. Pending, failed and mislinked refunds trigger the guardrail. A processed refund for the right payment passes.
+
+```sh
+python -m pip install -r frameworks/requirements/openai-agents.txt
+python -m frameworks.openai_refunds
+```
+
+Each script exits successfully only when its decisions match the expected outcomes. A CLI or data source error stops the run. [Read the walkthrough](https://crogent.codela.in/docs/frameworks) or inspect [how Crogent reads the evidence](frameworks/evidence.py).
 
 ## Read the payment results
 

@@ -20,3 +20,27 @@ jobs:
       - run: python examples/orders.py
       - run: python examples/payments.py stripe --show-checks
       - run: python examples/payments.py razorpay --show-checks
+
+  frameworks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package: langgraph
+            module: langgraph_orders
+          - package: crewai
+            module: crewai_payments
+          - package: openai-agents
+            module: openai_refunds
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r frameworks/requirements/${{ matrix.package }}.txt
+      - run: python -m pip check
+      - run: python -m frameworks.${{ matrix.module }}
