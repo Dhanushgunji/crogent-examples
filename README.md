@@ -66,6 +66,20 @@ After installation the examples work offline. They build real check definitions 
 
 Add `--show-checks` to either payment command to inspect the SDK payloads. Each example uses integer cents. A pending result leaves the outcome open. The local example labels unfamiliar states `UNKNOWN`.
 
+## GitHub Actions
+
+The [order verification workflow](.github/workflows/verify-order.yml) runs on pushes and pull requests. It creates a sample record and uses `Dhanushgunji/crogent@v1` to verify the reference and status before the next step.
+
+To try it in your own repository, copy the workflow to `.github/workflows/verify-order.yml` on the default branch. Under **Actions → Verify an order → Run workflow**, select a scenario.
+
+| Scenario | Decision | Next step |
+| --- | --- | --- |
+| `confirmed` | `passed` (0) | Runs |
+| `pending` | `failed` (1) | Skipped |
+| `missing-source` | `error` (2) | Skipped |
+
+The last two runs intentionally turn red. The final reporting step still shows the decision. Replace the sample producer with your test output before relying on the check. [JSON, file and SQLite examples](https://crogent.codela.in/docs/github-action)
+
 ## Agent frameworks
 
 Each example uses the real framework and the Crogent CLI with fictional evidence. No model key, payment account or hosted workspace is required. A failed check holds the draft. A passing check releases it locally. No messages or transactions are sent.

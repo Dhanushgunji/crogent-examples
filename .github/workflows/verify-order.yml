@@ -1,0 +1,47 @@
+name: Verify an order
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: Pending and missing-source intentionally block the next step
+        type: choice
+        options: [confirmed, pending, missing-source]
+        default: confirmed
+permissions:
+  contents: read
+jobs:
+  order:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate sample evidence
+        shell: python
+        env:
+          SCENARIO: ${{ inputs.scenario || 'confirmed' }}
+        run: |
+          import json, os
+          from pathlib import Path
+
+          # In your project, run the application or download its test artifact here.
+          status = os.environ["SCENARIO"]
+          if status != "missing-source":
+              record = {"ref": "ORD-4121", "status": status}
+              Path("result.json").write_text(json.dumps({"order": record}))
+      - name: Verify the reference and status together
+        id: order_check
+        uses: Dhanushgunji/crogent@v1
+        with:
+          check: json
+          path: result.json
+          field: order
+          equals: '{"ref":"ORD-4121","status":"confirmed"}'
+          typed: 'true'
+      - name: Continue only after verification
+        run: echo "The order matched. The next stage can run."
+      - name: Show the decision even on failure
+        if: always()
+        env:
+          STATUS: ${{ steps.order_check.outputs.status }}
+          CODE: ${{ steps.order_check.outputs.exit-code }}
+        run: echo "Verification $STATUS (code $CODE)"
