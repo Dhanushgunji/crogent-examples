@@ -12,6 +12,7 @@
 <p align="center">
   <a href="https://github.com/Dhanushgunji/crogent-examples/actions/workflows/examples.yml"><img alt="Examples" src="https://github.com/Dhanushgunji/crogent-examples/actions/workflows/examples.yml/badge.svg"></a>
   <a href="https://pypi.org/project/crogent/"><img alt="Crogent on PyPI" src="https://img.shields.io/pypi/v/crogent.svg"></a>
+  <a href="https://github.com/marketplace/actions/crogent-verification"><img alt="Crogent Verification on GitHub Marketplace" src="https://img.shields.io/github/v/release/Dhanushgunji/crogent.svg?label=GitHub%20Marketplace&amp;logo=github&amp;color=24292f"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-22863a"></a>
 </p>
 
