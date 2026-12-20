@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/Dhanushgunji/crogent-examples/actions/workflows/examples.yml"><img alt="Examples" src="https://github.com/Dhanushgunji/crogent-examples/actions/workflows/examples.yml/badge.svg"></a>
+  <a href="https://pypi.org/project/crogent/"><img alt="Crogent on PyPI" src="https://img.shields.io/pypi/v/crogent.svg"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-22863a"></a>
 </p>
 
@@ -39,12 +40,18 @@ PASSED   Confirmed order found
 
 ## Try it locally
 
-Use Python 3.11+ and Git. In a virtual environment, run the following commands.
+For a quick offline check, install the [Crogent CLI](https://pypi.org/project/crogent/) in a virtual environment.
+
+```sh
+pip install crogent
+crogent demo
+```
+
+To edit the example scripts, use Python 3.11+ and Git in the same environment.
 
 ```sh
 git clone https://github.com/Dhanushgunji/crogent-examples.git
 cd crogent-examples
-python -m pip install -r requirements.txt
 python examples/orders.py
 ```
 

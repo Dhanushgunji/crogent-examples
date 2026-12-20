@@ -1,1 +1,1 @@
-crogent @ git+https://github.com/Dhanushgunji/crogent-python.git@d233e94b410d7966100d827911e758216db10eff
+crogent==0.7.0
