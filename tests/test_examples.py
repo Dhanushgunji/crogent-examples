@@ -2,10 +2,10 @@ import sqlite3
 import unittest
 from contextlib import closing
 
-from recipes import orders, payments
+from examples import orders, payments
 
 
-class Recipes(unittest.TestCase):
+class Examples(unittest.TestCase):
     def test_order(self):
         check = orders.order_check("ORD-4121")
         self.assertEqual(check["type"], "db_row")
