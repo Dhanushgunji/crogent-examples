@@ -68,7 +68,7 @@ Add `--show-checks` to either payment command to inspect the SDK payloads. Each 
 
 ## GitHub Actions
 
-The [order verification workflow](.github/workflows/verify-order.yml) runs on pushes and pull requests. It creates a sample record and uses `Dhanushgunji/crogent@v1` to verify the reference and status before the next step.
+The [order verification workflow](.github/workflows/verify-order.yml) runs on pushes and pull requests. It creates a sample record and uses [`Dhanushgunji/crogent@v1.0.1`](https://github.com/marketplace/actions/crogent-verification) to verify the reference and status before the next step.
 
 To try it in your own repository, copy the workflow to `.github/workflows/verify-order.yml` on the default branch. Under **Actions → Verify an order → Run workflow**, select a scenario.
 

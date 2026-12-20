@@ -30,7 +30,7 @@ jobs:
               Path("result.json").write_text(json.dumps({"order": record}))
       - name: Verify the reference and status together
         id: order_check
-        uses: Dhanushgunji/crogent@v1
+        uses: Dhanushgunji/crogent@v1.0.1
         with:
           check: json
           path: result.json
